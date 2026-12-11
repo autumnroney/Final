@@ -1,0 +1,89 @@
+/*
+ * Rule Radar: Tailwind v4 theme mapping for shadcn/ui + Rule Radar tokens.
+ * This file uses Tailwind at-rules (@custom-variant, @theme), so Tailwind must process it.
+ * Import it after tokens.css (see tokens.css header). If the shadcn CLI already wrote an
+ * @theme inline block into index.css, replace that block with this one (don't keep both).
+ * Format follows shadcn's Tailwind v4 setup as Lumen knows it. The live docs (ui.shadcn.com)
+ * couldn't be reached on 2026-12-11, so compare with what `npx shadcn@latest init` generates.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Fonts */
+  --font-sans: var(--rr-font-ui);
+  --font-serif: var(--rr-font-reading);
+  --font-mono: var(--rr-font-mono);
+
+  /* Radius: shadcn derivations from --radius (0.75rem = 12px) */
+  --radius-sm: calc(var(--radius) - 4px);   /* 8px: badges */
+  --radius-md: calc(var(--radius) - 2px);   /* 10px: inner controls */
+  --radius-lg: var(--radius);               /* 12px: cards, buttons, inputs */
+  --radius-xl: calc(var(--radius) + 4px);   /* 16px */
+  --radius-2xl: calc(var(--radius) + 8px);  /* 20px: glass panels */
+  --radius-3xl: calc(var(--radius) + 16px); /* 28px: phone sheet top corners */
+
+  /* shadcn colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Rule Radar colors (utilities like text-added, bg-added-bg, border-warning-border) */
+  --color-added: var(--rr-added);
+  --color-added-bg: var(--rr-added-bg);
+  --color-added-border: var(--rr-added-border);
+  --color-removed: var(--rr-removed);
+  --color-removed-bg: var(--rr-removed-bg);
+  --color-removed-border: var(--rr-removed-border);
+  --color-warning: var(--rr-warning);
+  --color-warning-bg: var(--rr-warning-bg);
+  --color-warning-border: var(--rr-warning-border);
+  --color-selected: var(--rr-accent-tint);
+  --color-reading: var(--rr-surface-reading);
+  --color-solid: var(--rr-surface-solid);
+  --color-scrim: var(--rr-overlay-scrim);
+
+  /* Type scale (text-display, text-h1 ... text-caption, text-reading) */
+  --text-display: var(--rr-text-display);
+  --text-display--line-height: var(--rr-leading-display);
+  --text-h1: var(--rr-text-h1);
+  --text-h1--line-height: var(--rr-leading-h1);
+  --text-h2: var(--rr-text-h2);
+  --text-h2--line-height: var(--rr-leading-h2);
+  --text-h3: var(--rr-text-h3);
+  --text-h3--line-height: var(--rr-leading-h3);
+  --text-body: var(--rr-text-body);
+  --text-body--line-height: var(--rr-leading-body);
+  --text-reading: var(--rr-text-reading);
+  --text-reading--line-height: var(--rr-leading-reading);
+  --text-small: var(--rr-text-small);
+  --text-small--line-height: var(--rr-leading-small);
+  --text-caption: var(--rr-text-caption);
+  --text-caption--line-height: var(--rr-leading-caption);
+
+  /* Shadows and motion */
+  --shadow-glass: var(--rr-glass-shadow);
+  --shadow-glass-strong: var(--rr-glass-strong-shadow);
+  --ease-glass: var(--rr-ease-out);
+  --ease-glass-in-out: var(--rr-ease-in-out);
+
+  /* Layout */
+  --container-content: var(--rr-content-max);
+  --container-reading: var(--rr-measure-reading);
+}

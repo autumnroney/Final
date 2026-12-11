@@ -1,0 +1,16 @@
+# Root ignore rules (Skye / security review S1). Applies to the whole repo.
+# Dependencies and build output
+node_modules/
+dist/
+# Netlify local state (netlify link / netlify dev / Blobs emulation)
+.netlify/
+# Environment files: secrets never go in git
+.env
+.env.*
+!.env.example
+# Test and tool output
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store

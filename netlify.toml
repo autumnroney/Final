@@ -51,26 +51,9 @@
 #   export const config = { path: "/api/..." }
 # so there is no redirect rule for /api/*.
 #
-# SPA fallback: any other unknown path (for example /about, or an old shared
-# link) loads the app instead of a bare 404 page.
-#
-# Why this does not swallow /api/*:
-#   1. Functions with `config.path` are matched by path and take priority over
-#      static files. As far as we know they also take priority over rewrite
-#      rules like this one. (This comes from memory: docs.netlify.com could not
-#      be reached on 2026-12-11. Check it locally and on the first deploy; see
-#      deploy-guide.md, "Check it works".)
-#   2. `force` is left at false, so this rule never applies when a real file
-#      exists (/assets/*.js, /favicon.svg, ...).
-#   3. It is the last (and only) rule. Any future rule must go ABOVE it,
-#      because Netlify uses the first rule that matches.
-# If /api/... ever returns the HTML page instead of JSON, delete this block and
-# redeploy. The app keeps its state in the query string and only needs "/",
-# so it works without this rule.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No SPA fallback rule (Atlas decision, matching Archer's architecture 6.3):
+# the app lives entirely at "/" and keeps its state in the query string, so a
+# catch-all rewrite adds nothing and could risk shadowing /api/* functions.
 
 # -----------------------------------------------------------------------------
 # Security headers (from security-review.md, section 3)
