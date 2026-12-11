@@ -56,9 +56,10 @@ export default function App() {
   const onSearch = (e: FormEvent) => { e.preventDefault(); setUrl({ q: qDraft.trim(), topic: qDraft.trim() ? "" : url.topic, section: "" }); };
 
   return (
-    <div className="app-backdrop min-h-dvh">
+    <div className="relative min-h-dvh">
+      <div className="app-backdrop" aria-hidden="true" />
       <a href="#feed" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-background focus:p-2">{en.app.skipLink}</a>
-      <div className="mx-auto max-w-content px-4 py-6 sm:px-6">
+      <div className="relative mx-auto max-w-content px-4 py-6 sm:px-6">
         <header className="glass rounded-2xl p-4 sm:p-6">
           <div className="flex items-center gap-3">
             <Radar aria-hidden className="size-8 text-primary" />
