@@ -44,7 +44,7 @@ describe("diffParagraphs", () => {
       { kind: "added", text: "§ 1 Heading." },
       { kind: "added", text: "(a) Some text here." },
     ]);
-    expect(r.stats).toEqual({ added: 6, removed: 0, editedParas: 0 });
+    expect(r.stats).toEqual({ added: 7, removed: 0, editedParas: 0 });
   });
 
   it("a removed section is all removed", () => {

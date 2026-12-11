@@ -1,13 +1,13 @@
 import { fileURLToPath } from "node:url";
-import netlify from "@netlify/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 // https://vite.dev/config/
-// netlify(): emulates Functions + Blobs in `npm run dev` (reads the repo-root netlify.toml, owned by Skye).
+// No @netlify/vite-plugin: v3.2.0 crashes config load with TypeScript 7 (precinct -> typescript-estree).
+// Run Functions locally with `netlify dev` from the repo root; plain `npm run dev` serves the UI only.
 export default defineConfig({
-  plugins: [react(), tailwindcss(), netlify()],
+  plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

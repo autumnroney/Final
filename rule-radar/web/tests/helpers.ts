@@ -14,7 +14,7 @@ export type Route = (url: URL, init?: RequestInit) => Response | Promise<Respons
 /** Stub global fetch; records every requested URL. */
 export function stubFetch(route: Route) {
   const calls: { url: URL; init?: RequestInit }[] = [];
-  const fn = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+  const fn = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url);
     calls.push({ url, init });
     return route(url, init);
