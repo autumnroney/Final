@@ -1,18 +1,27 @@
-# Status (updated 2026-12-11)
-| Task | Agent | State | Output |
-|---|---|---|---|
-| Product brief, scope, metrics, demo | Sloane | todo | 01-product/ |
-| Topic presets, glossary, disclaimers | Cora | todo | 02-regulations/ |
-| Architecture, contracts, decisions | Archer | todo | 05-architecture/ |
-| Journey, flows, microcopy, micro-interactions, states | Maya | todo | 03-ux/ |
-| Design system, tokens, components, screens | Lumen | todo | 04-ui/ |
-| Data modules, diff, fixtures | Quinn | todo | rule-radar/web/ + 07-data/ |
-| Netlify config, functions, cache | Skye | todo | rule-radar/web/netlify + 06-netlify/ |
-| Summary function (off by default) | Sage | todo | 09-ai/ |
-| React app | Remy | todo | rule-radar/web/src |
-| Tests | Vera | todo | 10-qa/ |
-| Reviews | Lumen, Maya, Cora | todo | reviews/ |
-## Waiting on the user
-Nothing yet. Push to main approved by the user when the draft is done.
-## Recent changes
-2026-12-11: user asked the team to build the first draft and push to main.
+# Status: Rule Radar first draft
+
+**State:** First draft built and pushed to main (2026-12-11). Ready to publish on Netlify.
+
+| Area | Owner | Status |
+|---|---|---|
+| Brief | Atlas | done |
+| Product brief, demo script | Sloane | done |
+| Presets, glossary, disclaimers | Cora | done |
+| Journey, flows, states, copy | Maya | done |
+| Glass design system | Lumen | done |
+| Architecture, contracts, ADRs | Archer | done |
+| netlify.toml, deploy guide | Skye | done |
+| Data layer + 5 functions + tests | Quinn | done (102 tests pass) |
+| Summary function (off by default) | Sage | done |
+| React UI | Remy | done (first pass) |
+| QA (a11y, e2e vs real functions) | Vera | not run yet: first thing next round |
+
+Publish: see `team/workspace/06-netlify/deploy-guide.md`.
+
+## Known gaps for round 2
+- Phone redline sheet does not trap focus yet (switch to shadcn Sheet).
+- Not built: agency filter, theme toggle, first-run hint, slow-loading messages, motion, expand hidden paragraphs.
+- Token clash: `text-reading` is both a color and a font size (Lumen to rename).
+- `CHANGE_LABELS` in shared/presets.ts vs microcopy.md wording.
+- Unverified live: Federal Register agency slugs, eCFR field names, Netlify limits (summary timeout 7 s).
+- `@netlify/vite-plugin` removed (TS 7 crash): use `netlify dev` for local functions.

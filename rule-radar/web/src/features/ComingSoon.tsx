@@ -1,5 +1,5 @@
 import type { ProposedResponse } from "@shared/types";
-import { AlertTriangle, Clock, ExternalLink } from "lucide-react";
+import { AlertTriangle, Clock } from "lucide-react";
 import { en } from "@/copy/en";
 import type { AsyncState } from "@/lib/useAsync";
 import { cn, daysBetween, fmtDate } from "@/lib/utils";
@@ -48,7 +48,7 @@ export function ComingSoon({ state }: { state: AsyncState<ProposedResponse> & { 
                     <p className="mt-2 text-caption text-muted-foreground">{en.cs.published(fmtDate(r.publicationDate))} · {en.cs.closes(fmtDate(r.commentsCloseOn))}</p>
                     {r.url && (
                       <a className="mt-2 inline-flex items-center gap-1 text-small font-medium underline" href={r.url} target="_blank" rel="noreferrer">
-                        {en.cs.link}<ExternalLink aria-hidden className="size-3" />
+                        {en.cs.link}
                       </a>
                     )}
                   </li>

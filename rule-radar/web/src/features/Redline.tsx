@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { DiffBlock, SectionResponse, VersionsResponse } from "@shared/types";
 import { diffParagraphs } from "@shared/diff";
-import { Check, Copy, ExternalLink, Sparkles, X } from "lucide-react";
+import { Check, Copy, Sparkles, X } from "lucide-react";
 import { en } from "@/copy/en";
 import { getSection, getVersions, postSummary } from "@/lib/api";
 import { useAsync } from "@/lib/useAsync";
@@ -123,7 +123,7 @@ function RedlineBody({ target, from, to, only, summaries, onChange }: Parameters
             <span className="text-caption text-muted-foreground">{fromLabel} → {fmtDate(toDate)}</span>
             <span className="sr-only" aria-live="polite">{en.redline.statsSr(diff.stats.added, diff.stats.removed, fromLabel, fmtDate(toDate))}</span>
           </div>
-          <div className="reading-surface redline min-h-0 overflow-auto rounded-xl p-4 font-serif text-reading">
+          <div className="reading-surface redline min-h-0 overflow-auto rounded-xl p-4">
             {diff.blocks.every((b) => b.kind === "same") ? <p>{en.redline.identical}</p> : <Blocks blocks={diff.blocks} only={only} />}
           </div>
         </>
@@ -131,7 +131,7 @@ function RedlineBody({ target, from, to, only, summaries, onChange }: Parameters
 
       <div className="text-caption text-muted-foreground">
         <a className="inline-flex items-center gap-1 font-medium text-foreground underline" href={officialUrl} target="_blank" rel="noreferrer">
-          {en.redline.officialLink(citation)}<ExternalLink aria-hidden className="size-3" />
+          {en.redline.officialLink(citation)}
         </a>
         <p className="mt-1">{en.disclaimer.redline}</p>
       </div>
@@ -150,8 +150,8 @@ function Blocks({ blocks, only }: { blocks: DiffBlock[]; only: boolean }) {
   blocks.forEach((b, i) => {
     if (b.kind === "same") { if (only) { hidden++; return; } out.push(<p key={i}>{b.text}</p>); return; }
     flush(i);
-    if (b.kind === "added") out.push(<p key={i} className="change-marker" data-kind="added"><span className="sr-only">{en.redline.srAdded}</span><ins>{b.text}</ins></p>);
-    else if (b.kind === "removed") out.push(<p key={i} className="change-marker" data-kind="removed"><span className="sr-only">{en.redline.srRemoved}</span><del>{b.text}</del></p>);
+    if (b.kind === "added") out.push(<p key={i}><span aria-hidden className="change-marker mr-2" data-kind="added">+</span><span className="sr-only">{en.redline.srAdded}</span><ins>{b.text}</ins></p>);
+    else if (b.kind === "removed") out.push(<p key={i}><span aria-hidden className="change-marker mr-2" data-kind="removed">{"\u2212"}</span><span className="sr-only">{en.redline.srRemoved}</span><del>{b.text}</del></p>);
     else out.push(<p key={i}>{b.parts.map((p, j) => p.t === "ins" ? <ins key={j}>{p.text}</ins> : p.t === "del" ? <del key={j}>{p.text}</del> : <span key={j}>{p.text}</span>)}</p>);
   });
   flush(blocks.length);

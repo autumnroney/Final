@@ -106,9 +106,8 @@ export default function App() {
             <ComingSoon state={proposed} />
           </div>
           {/* Desktop: sticky right panel. Phone: bottom sheet when a section is selected. */}
-          <div className={cn("lg:sticky lg:top-6 lg:block lg:max-h-[calc(100dvh-3rem)] lg:self-start",
-            target ? "fixed inset-x-0 bottom-0 z-40 max-h-[85dvh] overflow-auto lg:static lg:overflow-visible" : "hidden")}
-            role={target ? "region" : undefined}>
+          <div className={cn(target ? "fixed inset-x-0 bottom-0 z-40 max-h-[85dvh] overflow-auto lg:overflow-visible" : "hidden",
+            "lg:sticky lg:top-6 lg:z-auto lg:block lg:max-h-[calc(100dvh-3rem)] lg:self-start")}>
             <Redline target={target} from={url.from} to={url.to} only={url.only === "1"}
               summaries={config.status === "success" && config.data.summaries === true}
               onChange={(p) => setUrl(p, true)} onClose={closeSheet} />
