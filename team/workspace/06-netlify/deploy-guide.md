@@ -88,3 +88,6 @@ Netlify keeps every deploy. Go to **Deploys**, click the last good one, then **P
 
 ## Running locally (for the team)
 In `rule-radar/web/`: `npm install`, then `npm run dev`. `@netlify/vite-plugin` emulates Functions, Blobs and environment variables inside the Vite dev server. Security headers and the redirect apply only to real deploys. Alternative: `npx netlify dev` from the repo root. Local secrets go in an untracked `.env` file, never committed.
+
+## Optional: War Room (talk to your agents from the site)
+See `warroom-setup.md`: a GitHub token and a password in Netlify env vars, plus the Claude GitHub App and an `ANTHROPIC_API_KEY` repo secret.

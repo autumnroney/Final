@@ -2,6 +2,7 @@
 import type {
   ApiError, ConfigResponse, ErrorCode, ProposedResponse, SearchResponse, SectionResponse,
   SummaryRequest, SummaryResponse, VersionsResponse,
+  WarRoomListResponse, WarRoomPost, WarRoomPostResponse, WarRoomThreadResponse,
 } from "@shared/types";
 
 export class ApiClientError extends Error {
@@ -60,4 +61,20 @@ export const getProposed = (agencies: string[], signal?: AbortSignal) =>
 export const postSummary = (body: SummaryRequest, signal?: AbortSignal) =>
   request<SummaryResponse>("/api/summary", {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal,
+  });
+
+// ---------- War Room (owner only; password sent as a header, never in the URL) ----------
+const wr = (key: string) => ({ "X-WarRoom-Key": key });
+
+export const warroomList = (key: string, signal?: AbortSignal) =>
+  request<WarRoomListResponse>("/api/warroom", { headers: wr(key), signal });
+
+export const warroomThread = (key: string, issue: number, signal?: AbortSignal) =>
+  request<WarRoomThreadResponse>(`/api/warroom?issue=${issue}`, { headers: wr(key), signal });
+
+export const warroomPost = (key: string, body: WarRoomPost) =>
+  request<WarRoomPostResponse>("/api/warroom", {
+    method: "POST",
+    headers: { ...wr(key), "Content-Type": "application/json" },
+    body: JSON.stringify(body),
   });

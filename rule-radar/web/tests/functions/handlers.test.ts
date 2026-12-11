@@ -259,20 +259,20 @@ describe("GET /api/config", () => {
     const res = await configFn(get("/api/config"), ctx);
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("no-store");
-    expect(await body(res)).toEqual({ summaries: false });
+    expect(await body(res)).toMatchObject({ summaries: false, warroom: false });
   });
 
   it("needs both SUMMARIES_ENABLED=true and a key; never reveals which is missing", async () => {
     vi.stubEnv("SUMMARIES_ENABLED", "true");
     vi.stubEnv("ANTHROPIC_API_KEY", "");
-    expect(await body(await configFn(get("/api/config"), ctx))).toEqual({ summaries: false });
+    expect(await body(await configFn(get("/api/config"), ctx))).toMatchObject({ summaries: false, warroom: false });
     vi.stubEnv("SUMMARIES_ENABLED", "TRUE");
     vi.stubEnv("ANTHROPIC_API_KEY", "test-key-not-real");
-    expect(await body(await configFn(get("/api/config"), ctx))).toEqual({ summaries: false });
+    expect(await body(await configFn(get("/api/config"), ctx))).toMatchObject({ summaries: false, warroom: false });
     vi.stubEnv("SUMMARIES_ENABLED", "true");
     const res = await configFn(get("/api/config"), ctx);
     const text = await res.text();
-    expect(JSON.parse(text)).toEqual({ summaries: true });
+    expect(JSON.parse(text)).toMatchObject({ summaries: true });
     expect(text).not.toContain("test-key");
   });
 

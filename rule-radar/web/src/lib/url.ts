@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 
 // URL is the source of truth (flows.md): ?topic=&q=&since=&agency=&section=title:section&from=&to=&only=1
-export type UrlState = Record<"topic" | "q" | "since" | "agency" | "section" | "from" | "to" | "only", string>;
-const KEYS = ["topic", "q", "since", "agency", "section", "from", "to", "only"] as const;
+export type UrlState = Record<"tab" | "topic" | "q" | "since" | "agency" | "section" | "from" | "to" | "only", string>;
+const KEYS = ["tab", "topic", "q", "since", "agency", "section", "from", "to", "only"] as const;
 
 function read(): UrlState {
   const p = new URLSearchParams(window.location.search);

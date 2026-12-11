@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import type { Change } from "@shared/types";
 import { PRESETS, findPreset } from "@shared/presets";
 import { todayISO } from "@shared/dates";
-import { Radar, Search } from "lucide-react";
+import { Radar, Search, Swords } from "lucide-react";
 import { en } from "@/copy/en";
 import { getConfig, getProposed, search } from "@/lib/api";
 import { useAsync } from "@/lib/useAsync";
@@ -12,6 +12,7 @@ import { Feed, MIN_SINCE } from "@/features/Feed";
 import { Redline, type RedlineTarget } from "@/features/Redline";
 import { ComingSoon } from "@/features/ComingSoon";
 import { Button } from "@/features/ui";
+import { WarRoom } from "@/features/WarRoom";
 
 const minusYears = (iso: string, n: number) => {
   const [y, m, d] = iso.split("-");
@@ -53,6 +54,10 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const warroom = url.tab === "warroom";
+  // Remember where the owner was, so a War Room message can say which page they meant.
+  useEffect(() => { if (!warroom) sessionStorage.setItem("rr.lastAppUrl", window.location.pathname + window.location.search); });
+
   const onSearch = (e: FormEvent) => { e.preventDefault(); setUrl({ q: qDraft.trim(), topic: qDraft.trim() ? "" : url.topic, section: "" }); };
 
   return (
@@ -60,6 +65,21 @@ export default function App() {
       <div className="app-backdrop" aria-hidden="true" />
       <a href="#feed" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-background focus:p-2">{en.app.skipLink}</a>
       <div className="relative mx-auto max-w-content px-4 py-6 sm:px-6">
+        <nav aria-label="Pages" className="mb-4 flex justify-end">
+          <div className="glass inline-flex gap-1 rounded-full p-1">
+            {([["", "Rule Radar", Radar], ["warroom", "War Room", Swords]] as const).map(([id, label, Icon]) => (
+              <button key={id || "app"} type="button" aria-current={url.tab === id ? "page" : undefined}
+                onClick={() => setUrl({ tab: id })}
+                className={cn("inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 text-small font-medium focus-visible:outline-2 focus-visible:outline-ring",
+                  url.tab === id ? "bg-primary text-primary-foreground" : "hover:bg-muted")}>
+                <Icon aria-hidden className="size-4" />{label}
+              </button>
+            ))}
+          </div>
+        </nav>
+        {warroom ? (
+          <main id="feed"><WarRoom enabled={config.status === "success" ? config.data.warroom === true : null} /></main>
+        ) : (<>
         <header className="glass rounded-2xl p-4 sm:p-6">
           <div className="flex items-center gap-3">
             <Radar aria-hidden className="size-8 text-primary" />
@@ -114,6 +134,7 @@ export default function App() {
           </div>
           {target && <div aria-hidden onClick={closeSheet} className="fixed inset-0 z-30 bg-scrim lg:hidden" />}
         </main>
+        </>)}
 
         <footer className="mt-8 pb-6 text-center text-caption text-muted-foreground">
           <p className="font-medium text-foreground">{en.disclaimer.footer}</p>

@@ -119,7 +119,37 @@ export interface ProposedResponse {
 // ---------- /api/config ----------
 export interface ConfigResponse {
   summaries: boolean;
+  /** War Room tab is usable (password + GitHub token set on Netlify) */
+  warroom: boolean;
 }
+
+// ---------- /api/warroom (owner-only feedback to the agent team) ----------
+export interface WarRoomPost {
+  /** agent slug from shared/agents.ts, e.g. "orchestrator" */
+  agent: string;
+  message: string;
+  /** where the owner was when they wrote it (page URL incl. query) */
+  pageUrl?: string;
+  /** follow-up on an existing request instead of a new one */
+  issue?: number;
+}
+export interface WarRoomItem {
+  number: number;
+  title: string;
+  state: "open" | "closed";
+  url: string;
+  createdAt: string;
+  comments: number;
+}
+export interface WarRoomComment {
+  author: string;
+  body: string;
+  createdAt: string;
+  url: string;
+}
+export interface WarRoomListResponse { items: WarRoomItem[] }
+export interface WarRoomThreadResponse { item: WarRoomItem; body: string; comments: WarRoomComment[] }
+export interface WarRoomPostResponse { item: WarRoomItem }
 
 // ---------- /api/summary ----------
 export interface SummaryRequest {
@@ -153,7 +183,9 @@ export type ErrorCode =
   | "upstream_unavailable"
   | "upstream_timeout"
   | "summaries_disabled"
-  | "summary_failed";
+  | "summary_failed"
+  | "unauthorized"
+  | "warroom_disabled";
 
 export interface ApiError {
   error: {

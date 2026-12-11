@@ -6,6 +6,7 @@ export const ALLOWED_HOSTS: ReadonlySet<string> = new Set([
   "www.ecfr.gov",
   "www.federalregister.gov",
   "api.anthropic.com",
+  "api.github.com", // War Room only: creates/reads issues in the owner's repo
 ]);
 export const UPSTREAM_TIMEOUT_MS = 8_000;
 export const MAX_BODY_BYTES = 3 * 1024 * 1024;

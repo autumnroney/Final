@@ -14,6 +14,7 @@
 | Data layer + 5 functions + tests | Quinn | done (102 tests pass) |
 | Summary function (off by default) | Sage | done |
 | React UI | Remy | done (first pass) |
+| War Room tab (talk to agents from the site) | Atlas | done: needs setup, see 06-netlify/warroom-setup.md |
 | QA (a11y, e2e vs real functions) | Vera | not run yet: first thing next round |
 
 Publish: see `team/workspace/06-netlify/deploy-guide.md`.

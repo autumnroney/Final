@@ -14,6 +14,8 @@ export const STATUS_FOR: Record<ErrorCode, number> = {
   upstream_unavailable: 502,
   summary_failed: 502,
   summaries_disabled: 503,
+  unauthorized: 401,
+  warroom_disabled: 503,
   upstream_timeout: 504,
 };
 
@@ -27,6 +29,8 @@ const DEFAULT_MESSAGE: Record<ErrorCode, string> = {
   upstream_unavailable: "The government data source is not responding right now.",
   summary_failed: "The summary could not be created.",
   summaries_disabled: "Plain-English summaries are turned off.",
+  unauthorized: "Wrong or missing War Room password.",
+  warroom_disabled: "The War Room is not set up on this site yet.",
   upstream_timeout: "The government data source took too long to answer.",
 };
 

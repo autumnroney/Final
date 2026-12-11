@@ -1,0 +1,69 @@
+# War Room → agent team.
+# When the site owner sends a message from the War Room tab, the site's /api/warroom function opens a
+# GitHub issue labelled "warroom" whose body starts with @claude. This workflow runs Claude Code on it:
+# Atlas (the orchestrator) answers questions directly, or delegates fixes to the specialist agents in
+# .claude/agents/, runs the tests and build, and pushes a branch with a pull request link.
+# Nothing is merged or deployed automatically: the owner reviews and merges the PR.
+#
+# Setup (once): install the Claude GitHub App on this repo (https://github.com/apps/claude) and add the
+# repository secret ANTHROPIC_API_KEY. See team/workspace/06-netlify/warroom-setup.md.
+name: War Room
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+# One run per conversation at a time; a follow-up waits for the previous run.
+concurrency:
+  group: warroom-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  agents:
+    # Only War Room issues, only messages addressed to @claude, never the bot's own comments.
+    if: >-
+      contains(github.event.issue.labels.*.name, 'warroom') &&
+      !github.event.issue.pull_request &&
+      (
+        (github.event_name == 'issues' && contains(github.event.issue.body, '@claude')) ||
+        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') && !endsWith(github.event.comment.user.login, '[bot]'))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: rule-radar/web/package-lock.json
+
+      # .claude/settings.json makes Atlas the main agent for local use, which limits the main thread's
+      # tools. In CI the main thread also needs git/commit tools, so drop that one key here (this copy only).
+      - name: Use full tool set in CI
+        run: |
+          if [ -f .claude/settings.json ]; then
+            jq 'del(.agent)' .claude/settings.json > /tmp/settings.json && mv /tmp/settings.json .claude/settings.json
+          fi
+
+      - name: Run the agent team
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: |
+            --model claude-opus-5-5
+            --max-turns 80
+            --allowedTools "Agent,Read,Write,Edit,Glob,Grep,TodoWrite,Bash(npm:*),Bash(npx:*),Bash(cd:*),Bash(ls:*),Bash(cat:*),Bash(git:*),Bash(node:*)"
