@@ -41,6 +41,6 @@ A plain lookup tool or a rule-change alert is the obvious build. The interesting
 
 **Try it:** a working prototype is in [`app/`](app/README.md).
 
-**Build team:** the agents and skills for the Netlify proof of concept are documented in [`agent-roster.md`](agent-roster.md).
+**Build team:** 12 Claude Code agents and 89 skills are ready; see [`../team/README.md`](../team/README.md) to start talking to Atlas, and [`agent-roster.md`](agent-roster.md) for the roster.
 
 See [`api-research.md`](api-research.md) for the endpoints and what each returns, and [`build-plan.md`](build-plan.md) for a step-by-step build plan.

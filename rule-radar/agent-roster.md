@@ -2,7 +2,22 @@
 
 The roles and skills needed to build a simple Rule Radar proof of concept on **Netlify only**. You talk to the Orchestrator; it calls the other agents.
 
-This is documentation only: none of these agents or skills has been built yet.
+**Built:** all 12 agents are in `.claude/agents/` and all 89 skills in `.claude/skills/`. Each agent has a knowledge folder in `team/<agent>/knowledge/`. See [`team/README.md`](../team/README.md) to start talking to Atlas.
+
+| Agent | Name | File |
+|---|---|---|
+| Orchestrator | Atlas | `orchestrator` |
+| Product / business strategist | Sloane | `product-strategist` |
+| Federal regulations expert | Cora | `regulations-expert` |
+| UX / customer journey expert | Maya | `ux-journey-designer` |
+| UI / visual design expert | Lumen | `ui-glass-designer` |
+| Solution architect | Archer | `solution-architect` |
+| Netlify platform expert | Skye | `netlify-engineer` |
+| Government data engineer | Quinn | `gov-data-engineer` |
+| Frontend engineer | Remy | `frontend-engineer` |
+| AI / Claude engineer | Sage | `ai-engineer` |
+| QA / test agent | Vera | `qa-engineer` |
+| Meta agent | Mason | `meta-agent` |
 
 ## Decisions that shape the roster
 
