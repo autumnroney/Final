@@ -39,4 +39,6 @@ A plain lookup tool or a rule-change alert is the obvious build. The interesting
 - **Easy to scope**: the MVP is one page with a search box and a diff view; everything else is add-on.
 - **Shows several skills**: API calls, caching, text diffing, LLM summarization, and data visualization.
 
+**Try it:** a working prototype is in [`app/`](app/README.md).
+
 See [`api-research.md`](api-research.md) for the endpoints and what each returns, and [`build-plan.md`](build-plan.md) for a step-by-step build plan.

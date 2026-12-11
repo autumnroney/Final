@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rule Radar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◎</span>
+      <div>
+        <h1>Rule Radar</h1>
+        <p class="tagline">See what changed in the federal rules that affect you.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="What to watch">
+      <div class="presets" id="presets" role="group" aria-label="Topics"></div>
+      <form id="search-form" class="search">
+        <label class="field grow">
+          <span>Search the rules</span>
+          <input id="query" type="search" placeholder="e.g. tip, food allergen, unmanned aircraft" autocomplete="off" required>
+        </label>
+        <label class="field">
+          <span>Changed since</span>
+          <input id="since" type="date" min="2017-01-03">
+        </label>
+        <label class="field">
+          <span>Agency</span>
+          <select id="agency"><option value="">Any agency</option></select>
+        </label>
+        <button type="submit" class="primary">Find changes</button>
+      </form>
+    </section>
+
+    <div class="layout">
+      <section class="panel feed" aria-labelledby="feed-title">
+        <div class="panel-head">
+          <h2 id="feed-title">What changed</h2>
+          <span id="feed-count" class="muted"></span>
+        </div>
+        <div id="feed" class="feed-list"><p class="empty">Pick a topic above to start.</p></div>
+      </section>
+
+      <section class="panel detail" aria-labelledby="detail-title" aria-live="polite">
+        <div class="panel-head">
+          <h2 id="detail-title">Redline</h2>
+        </div>
+        <div id="detail"><p class="empty">Choose a section on the left to see exactly what changed.</p></div>
+      </section>
+    </div>
+
+    <section class="panel upcoming" aria-labelledby="upcoming-title">
+      <div class="panel-head">
+        <h2 id="upcoming-title">Coming soon: proposed rules open for comment</h2>
+        <span class="muted">From the Federal Register</span>
+      </div>
+      <div id="upcoming" class="upcoming-list"><p class="empty">Pick a topic to see proposed rules you can still comment on.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    Data from the <a href="https://www.ecfr.gov" target="_blank" rel="noopener">eCFR</a> and the
+    <a href="https://www.federalregister.gov" target="_blank" rel="noopener">Federal Register</a>.
+    Not legal advice: always read the official text.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
