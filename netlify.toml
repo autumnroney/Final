@@ -1,0 +1,123 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+# ^ Editors use this to check the file. Netlify ignores it at build time.
+
+# =============================================================================
+# Rule Radar: Netlify configuration (the ONLY netlify.toml in this repo)
+# -----------------------------------------------------------------------------
+# Connect the GitHub repo on Netlify and this file supplies every build
+# setting. Nothing needs to be typed into the Netlify UI.
+#
+# Do NOT add a second netlify.toml inside rule-radar/web/. Netlify looks for
+# config in the base directory before the repo root, so a second file there
+# would silently replace this one.
+#
+# Owner: Skye (Netlify). Deploy steps: team/workspace/06-netlify/deploy-guide.md
+# =============================================================================
+
+[build]
+  # The app is in a subfolder. Netlify switches to this folder, runs
+  # `npm install` there (using package-lock.json), then runs the command.
+  base = "rule-radar/web"
+
+  # Type-check and build with Vite (the "build" script in package.json).
+  command = "npm run build"
+
+  # Vite's output folder. Relative to `base`, so it means rule-radar/web/dist.
+  publish = "dist"
+
+  # Serverless functions (the /api/* endpoints). Relative to `base`, so it
+  # means rule-radar/web/netlify/functions.
+  functions = "netlify/functions"
+
+[build.environment]
+  # Node.js version for the build. 22 is an LTS line and matches
+  # "engines": { "node": ">=22" } in package.json.
+  NODE_VERSION = "22"
+
+  # Do NOT add app settings here (SUMMARIES_ENABLED, ANTHROPIC_API_KEY, ...).
+  # Variables in this file reach the BUILD only, never the functions, and
+  # anything here is public in the repo. Set those in the Netlify UI.
+
+[functions]
+  # esbuild bundles each function together with the shared/ and server/ code
+  # it imports. (TypeScript functions always use esbuild; this line makes it
+  # explicit.)
+  node_bundler = "esbuild"
+
+# -----------------------------------------------------------------------------
+# Routing
+# -----------------------------------------------------------------------------
+# API: each file in netlify/functions/ declares its own URL with
+#   export const config = { path: "/api/..." }
+# so there is no redirect rule for /api/*.
+#
+# SPA fallback: any other unknown path (for example /about, or an old shared
+# link) loads the app instead of a bare 404 page.
+#
+# Why this does not swallow /api/*:
+#   1. Functions with `config.path` are matched by path and take priority over
+#      static files. As far as we know they also take priority over rewrite
+#      rules like this one. (This comes from memory: docs.netlify.com could not
+#      be reached on 2026-12-11. Check it locally and on the first deploy; see
+#      deploy-guide.md, "Check it works".)
+#   2. `force` is left at false, so this rule never applies when a real file
+#      exists (/assets/*.js, /favicon.svg, ...).
+#   3. It is the last (and only) rule. Any future rule must go ABOVE it,
+#      because Netlify uses the first rule that matches.
+# If /api/... ever returns the HTML page instead of JSON, delete this block and
+# redeploy. The app keeps its state in the query string and only needs "/",
+# so it works without this rule.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# -----------------------------------------------------------------------------
+# Security headers (from security-review.md, section 3)
+# -----------------------------------------------------------------------------
+# These apply to the static files only (HTML, JS, CSS, images). Netlify does
+# NOT add them to function responses, so the functions set their own headers
+# (X-Content-Type-Options, Content-Type, Cache-Control) in server/http.ts.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # What the page may load:
+    #   default-src 'self'                  only our own site, unless listed below
+    #   script-src 'self'                   only our bundled JS. No inline <script>,
+    #                                       no eval, no CDNs.
+    #   style-src 'self' 'unsafe-inline'    our CSS file plus inline styles. Some
+    #                                       UI components inject <style> tags.
+    #                                       Deliberate allowance for the proof of
+    #                                       concept.
+    #   img-src 'self' data:                our images plus inline data: images
+    #   font-src 'self'                     self-hosted fonts only (no font CDN)
+    #   connect-src 'self'                  fetch() may call only our own /api/*
+    #   object-src 'none'                   no plugins
+    #   base-uri 'self'; form-action 'self' no hijacked <base> or form targets
+    #   frame-ancestors 'none'              nobody may embed us in a frame
+    #   upgrade-insecure-requests           http:// subresources become https://
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+
+    # Browsers must not guess file types.
+    X-Content-Type-Options = "nosniff"
+
+    # When someone clicks out to ecfr.gov, send only our domain, not the full URL.
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # Turn off device features we never use. (Archer's list also had
+    # interest-cohort=(). It is left out on purpose: current Chrome reports it
+    # as an unrecognized feature in the console and Lighthouse counts that as
+    # an error.)
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+    # Older browsers' version of frame-ancestors 'none'.
+    X-Frame-Options = "DENY"
+
+# Vite puts a content hash in every file name under /assets/, so a changed
+# file always gets a new name. Browsers can keep these for a year.
+# index.html is not under /assets/, so it keeps Netlify's default
+# (always revalidate) and new deploys show up immediately.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
