@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DIV8 N="1.999-1" TYPE="SECTION">
+<HEAD>§ 1.999-1   Example &amp; table.</HEAD>
+<P>(a) <I>General.</I>   Text with
+   line breaks and &#167; entity.</P>
+<P>   </P>
+<GPOTABLE COLS="2">
+<BOXHD><CHED H="1">Year</CHED><CHED H="1">Limit</CHED></BOXHD>
+<ROW><ENT I="01">2026</ENT><ENT>$25,000</ENT></ROW>
+<ROW><ENT I="01"> 2027 </ENT><ENT>$26,000</ENT></ROW>
+</GPOTABLE>
+<NOTE><HD>Note:</HD><P>Inner paragraph in a note.</P></NOTE>
+<EXTRACT><FP>Flush paragraph inside an extract.</FP></EXTRACT>
+<CITA>[T.D. 9999, 91 FR 12345, June 12, 2026]</CITA>
+</DIV8>

@@ -1,0 +1,6 @@
+{"total_count":250,"results":[
+ {"change_types":["effective"],"heading":"Tip credit.","hierarchy_headings":{"chapter":"Wage and Hour Division, Department of Labor","part":"Wage Payments Under the Fair Labor Standards Act of 1938"},"hierarchy":{"title":"29","part":"531","section":"531.59"},"label":"§ 531.59","removed":false,"starts_on":"2026-03-01","type":"Section","url":"https://www.ecfr.gov/current/title-29/section-531.59"},
+ {"change_types":["effective_cross_reference"],"heading":"Old section.","headings":{"chapter":"<strong>Internal</strong> Revenue Service, Department of the Treasury"},"hierarchy_headings":{"part":"Income Taxes"},"hierarchy":{"title":"26","part":"1","section":"1.111-1"},"label":"§ 1.111-1","removed":true,"starts_on":null,"type":"Section","url":"javascript:alert(1)"},
+ {"change_types":["initial"],"heading":"Same date A.","headings":{},"hierarchy":{"title":"26","part":"1","section":"1.200-1"},"label":"§ 1.200-1","removed":false,"starts_on":"2026-03-01","type":"Section","url":"https://www.ecfr.gov/current/title-26/section-1.200-1"},
+ {"change_types":["initial"],"heading":"No title row.","hierarchy":{"part":"1","section":"1.300-1"},"label":"§ 1.300-1","starts_on":"2026-05-01"}
+]}

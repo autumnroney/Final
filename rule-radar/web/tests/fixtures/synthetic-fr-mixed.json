@@ -1,0 +1,7 @@
+{"count":4,"results":[
+ {"title":"Later close, older pub","abstract":null,"document_number":"2026-30001","html_url":"https://www.federalregister.gov/documents/2026/11/01/2026-30001/a","publication_date":"2026-11-01","comments_close_on":"2027-02-01","agencies":[{"name":"Food and Drug Administration"}]},
+ {"title":"Same close, newer pub","abstract":"  ","document_number":"2026-30002","html_url":"https://www.federalregister.gov/documents/2026/12/01/2026-30002/b","publication_date":"2026-12-01","comments_close_on":"2027-01-10","agencies":[{"name":"Health and Human Services Department"},{"name":""},{"name":"Food and Drug Administration"}]},
+ {"title":"Same close, older pub","abstract":"Closes on the same day.","document_number":"2026-30003","html_url":"http://evil.example/x","publication_date":"2026-11-20","comments_close_on":"2027-01-10","agencies":[]},
+ {"title":"Closes today","document_number":"2026-30004","html_url":"https://www.federalregister.gov/d/2026-30004","publication_date":"2026-10-01","comments_close_on":"2026-12-11","agencies":[{"name":"Food and Drug Administration"}]},
+ {"title":"Missing close date","document_number":"2026-30005","publication_date":"2026-10-01","comments_close_on":null,"agencies":[]}
+]}
