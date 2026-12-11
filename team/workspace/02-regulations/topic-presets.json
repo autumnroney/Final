@@ -1,0 +1,56 @@
+[
+  {
+    "id": "tips",
+    "label": "Restaurants & tipped workers",
+    "query": "tips",
+    "ecfrAgencies": ["internal-revenue-service", "wage-and-hour-division"],
+    "frAgencies": ["internal-revenue-service", "wage-and-hour-division"],
+    "cfrRefs": ["26 CFR part 1", "26 CFR part 31", "29 CFR part 531"],
+    "why": "How tip income is taxed and reported (IRS), and the rules for paying tipped workers, including the tip credit (Department of Labor)."
+  },
+  {
+    "id": "food",
+    "label": "Food safety & labels",
+    "query": "food allergen",
+    "ecfrAgencies": ["food-and-drug-administration"],
+    "frAgencies": ["food-and-drug-administration"],
+    "cfrRefs": ["21 CFR part 101", "21 CFR part 117"],
+    "why": "What food labels must say about allergens, and safety rules for places that make or handle food (FDA)."
+  },
+  {
+    "id": "drones",
+    "label": "Drones",
+    "query": "unmanned aircraft",
+    "ecfrAgencies": ["federal-aviation-administration"],
+    "frAgencies": ["federal-aviation-administration"],
+    "cfrRefs": ["14 CFR part 107", "14 CFR part 89"],
+    "why": "Rules for flying small drones, pilot certificates, and drone Remote ID (FAA)."
+  },
+  {
+    "id": "cu",
+    "label": "Credit unions",
+    "query": "credit union",
+    "ecfrAgencies": ["national-credit-union-administration"],
+    "frAgencies": ["national-credit-union-administration"],
+    "cfrRefs": ["12 CFR part 701", "12 CFR part 702"],
+    "why": "How federal credit unions are organized, run and kept financially sound (NCUA)."
+  },
+  {
+    "id": "invest",
+    "label": "Investing & advisers",
+    "query": "investment adviser",
+    "ecfrAgencies": ["securities-and-exchange-commission"],
+    "frAgencies": ["securities-and-exchange-commission"],
+    "cfrRefs": ["17 CFR part 275", "17 CFR part 279"],
+    "why": "Rules for people and firms paid to give investment advice, and the forms they file (SEC)."
+  },
+  {
+    "id": "consumer",
+    "label": "Consumer credit",
+    "query": "credit card",
+    "ecfrAgencies": ["consumer-financial-protection-bureau"],
+    "frAgencies": ["consumer-financial-protection-bureau"],
+    "cfrRefs": ["12 CFR part 1026"],
+    "why": "What lenders and card issuers must disclose about credit costs and fees, known as Regulation Z or Truth in Lending (CFPB)."
+  }
+]
