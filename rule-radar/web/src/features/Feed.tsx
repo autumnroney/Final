@@ -1,5 +1,4 @@
 import type { Change, SearchResponse } from "@shared/types";
-import { AGENCY_NAMES } from "@shared/presets";
 import { FileText } from "lucide-react";
 import { en } from "@/copy/en";
 import { cn, fmtDate } from "@/lib/utils";
@@ -25,7 +24,7 @@ export function Feed(props: {
       </div>
       <p aria-live="polite" className="mt-1 text-small text-muted-foreground">
         {state.status === "loading" ? <span className="sr-only">{en.feed.loading}</span>
-          : state.status === "success" && data.items.length > 0 ? en.feed.count(data.items.length, fmtDate(since)) : ""}
+          : state.status === "success" && state.data.items.length > 0 ? en.feed.count(state.data.items.length, fmtDate(since)) : ""}
       </p>
 
       <div className="mt-4 space-y-3">
@@ -41,7 +40,7 @@ export function Feed(props: {
         {state.status === "error" && (
           <ErrorBox title={en.feed.errorTitle} body={en.feed.errorBody} error={state.error} onRetry={state.retry} />
         )}
-        {state.status === "success" && data.items.length === 0 && (
+        {state.status === "success" && state.data.items.length === 0 && (
           <div className="py-8 text-center">
             <p className="font-semibold">{en.feed.emptyTitle(fmtDate(since))}</p>
             <p className="mt-1 text-small text-muted-foreground">{since <= MIN_SINCE ? en.feed.emptyBodyAtMin : en.feed.emptyBody}</p>
@@ -66,7 +65,7 @@ function ChangeCard({ c, selected, onSelect }: { c: Change; selected: boolean; o
   const citation = en.card.citation(c.title, c.label);
   const date = fmtDate(c.startsOn);
   const tags = [...c.changeTypes.map((t) => en.tag[t] ?? t.replace(/_/g, " ")), ...(c.removed ? [en.tag.removed] : [])];
-  const agency = c.agencyHeading || AGENCY_NAMES[c.agencyHeading] || "";
+  const agency = c.agencyHeading;
   return (
     <button
       type="button"

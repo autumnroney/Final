@@ -5,8 +5,14 @@ import type {
 } from "@shared/types";
 
 export class ApiClientError extends Error {
-  constructor(public status: number, public code: ErrorCode, message: string, public retryAfterSeconds?: number) {
+  status: number;
+  code: ErrorCode;
+  retryAfterSeconds?: number;
+  constructor(status: number, code: ErrorCode, message: string, retryAfterSeconds?: number) {
     super(message);
+    this.status = status;
+    this.code = code;
+    this.retryAfterSeconds = retryAfterSeconds;
   }
 }
 
