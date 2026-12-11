@@ -41,4 +41,6 @@ A plain lookup tool or a rule-change alert is the obvious build. The interesting
 
 **Try it:** a working prototype is in [`app/`](app/README.md).
 
+**Build team:** the agents and skills for the Netlify proof of concept are documented in [`agent-roster.md`](agent-roster.md).
+
 See [`api-research.md`](api-research.md) for the endpoints and what each returns, and [`build-plan.md`](build-plan.md) for a step-by-step build plan.
